@@ -13,7 +13,7 @@ Microsoft Word'ün yerleşik **"Başvurular" (References)** özelliğine bu stil
 
 **Çoklu Yazar:** İkiden fazla yazarlı eserlerde otomatik `vd.` kullanımı.
 
-**Kaynakça Düzeni:** 1.25 cm asılı girinti ve alfabetik sıralama (Dosya tarafından otomatik uygulanır).
+**Kaynakça Düzeni:** Alfabetik sıralama (Dosya tarafından otomatik uygulanır).
 
 **Akıllı Ayraçlar:** Dergi makalelerinde cilt/sayı için `:`, sayfa numaraları için `s.` ibaresi.
 
