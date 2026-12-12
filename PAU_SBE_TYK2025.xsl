@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:schemas-microsoft-com:xslt"	xmlns:b="http://schemas.openxmlformats.org/officeDocument/2006/bibliography" xmlns:t="http://www.microsoft.com/temp">
   <xsl:output method="html" encoding="us-ascii"/>
 
@@ -3082,8 +3082,15 @@
                                    <xsl:value-of select="substring(b:First,1,1)"/>
                                    <xsl:text>.</xsl:text>
                                </xsl:if>
-                               <xsl:if test="position() != last()">
-                                   <xsl:text> &amp; </xsl:text>
+                                  <xsl:if test="position() != last()">
+                                   <xsl:choose>
+                                       <xsl:when test="position() = last() - 1">
+                                           <xsl:text> ve </xsl:text>
+                                       </xsl:when>
+                                       <xsl:otherwise>
+                                           <xsl:text>, </xsl:text>
+                                       </xsl:otherwise>
+                                   </xsl:choose>
                                </xsl:if>
                             </xsl:for-each>
                           </xsl:when>
@@ -3095,9 +3102,17 @@
                                    <xsl:value-of select="substring(b:First,1,1)"/>
                                    <xsl:text>.</xsl:text>
                                </xsl:if>
-                               <xsl:if test="position() != last()">
-                                   <xsl:text> &amp; </xsl:text>
+                                   <xsl:if test="position() != last()">
+                                   <xsl:choose>
+                                       <xsl:when test="position() = last() - 1">
+                                           <xsl:text> ve </xsl:text>
+                                       </xsl:when>
+                                       <xsl:otherwise>
+                                           <xsl:text>, </xsl:text>
+                                       </xsl:otherwise>
+                                   </xsl:choose>
                                </xsl:if>
+
                             </xsl:for-each>
                           </xsl:when>
                         </xsl:choose>
@@ -3281,7 +3296,7 @@
   <xsl:template name="sortedList">
     <xsl:param name="sourceRoot"/>
     <xsl:apply-templates select="msxsl:node-set($sourceRoot)/*">
-      <xsl:sort select="b:SortingString" />
+      <xsl:sort select="translate(b:SortingString, 'abcçdefgğhıijklmnoöpqrsştuüvwxyzâîûABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZÂÎÛ', 'ABCCDEFGGHIIJKLMNOOPQRSSTUUVWXYZAIUABCCDEFGGHIIJKLMNOOPQRSSTUUVWXYZAIU')" />
     </xsl:apply-templates>
   </xsl:template>
 
@@ -3293,7 +3308,7 @@
         </xsl:attribute>
       </xsl:for-each>
       <xsl:apply-templates>
-        <xsl:sort select="b:SortingString" />
+        <xsl:sort select="translate(b:SortingString, 'abcçdefgğhıijklmnoöpqrsştuüvwxyzâîûABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZÂÎÛ', 'ABCCDEFGGHIIJKLMNOOPQRSSTUUVWXYZAIUABCCDEFGGHIIJKLMNOOPQRSSTUUVWXYZAIU')" />
       </xsl:apply-templates>
     </xsl:element>
   </xsl:template>
@@ -3486,7 +3501,7 @@
 
     <xsl:if test="position() = $cPeople - 1">
       <xsl:if test="$cPeople &lt;= $maxBibAuthors">
-        <xsl:text> &amp; </xsl:text>
+        <xsl:text> ve </xsl:text>
       </xsl:if>
     </xsl:if>
 
